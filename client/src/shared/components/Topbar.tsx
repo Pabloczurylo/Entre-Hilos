@@ -2,6 +2,8 @@ import { Menu, Plus, PanelLeftOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import logoImg from '../../assets/logo.jpg';
+import { HilitoAvatar } from '../../features/avatar/components/HilitoAvatar';
+import { useAvatar } from '../../features/avatar/hooks/useAvatar';
 
 interface TopbarProps {
   onMenuClick: () => void;
@@ -10,6 +12,7 @@ interface TopbarProps {
 }
 
 export function Topbar({ onMenuClick, isDesktopCollapsed, onToggleDesktop }: TopbarProps) {
+  const { avatar, profile } = useAvatar();
   const now = new Date();
   const formatted = now.toLocaleDateString('es-AR', {
     weekday: 'short',
@@ -73,6 +76,16 @@ export function Topbar({ onMenuClick, isDesktopCollapsed, onToggleDesktop }: Top
         >
           <Plus size={14} strokeWidth={2.5} />
           <span className="hidden sm:inline">Nuevo Pedido</span>
+        </Link>
+
+        {/* Mini Avatar (32px+) */}
+        <Link
+          to="/mi-hilito"
+          className="relative w-9 h-9 rounded-full bg-surface-container-low border border-[#eedddb] hover:border-mauve shadow-xs flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105 active:scale-95 flex-shrink-0"
+          title={`Personalizar a Hilito (${profile.displayName || 'Guada'})`}
+          aria-label="Personalizar a mi Hilito"
+        >
+          <HilitoAvatar config={avatar} size={36} />
         </Link>
       </div>
     </header>

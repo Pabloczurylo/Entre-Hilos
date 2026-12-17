@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Heart, RefreshCw, Sparkles, X } from 'lucide-react';
-import { CATEGORY_META } from '../data/phrases';
+import { RefreshCw, Sparkles, X } from 'lucide-react';
+import { CATEGORY_META, getTimeGreeting } from '../data/phrases';
 import { useMotivation } from '../hooks/useMotivation';
+import { useAvatar } from '../../avatar/hooks/useAvatar';
+import { HilitoAvatar } from '../../avatar/components/HilitoAvatar';
 
 export function WelcomePhraseModal() {
-  const { phrase, greeting, isModalOpen, nextPhrase, closeModal } = useMotivation();
+  const { phrase, isModalOpen, nextPhrase, closeModal } = useMotivation();
+  const { avatar, profile } = useAvatar();
   const [isSpinning, setIsSpinning] = useState(false);
+
+  const greeting = getTimeGreeting(profile.displayName);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -57,12 +62,8 @@ export function WelcomePhraseModal() {
             <X size={16} />
           </button>
 
-          <div className="w-14 h-14 rounded-2xl bg-white/90 border border-[#eedddb]/80 shadow-sm flex items-center justify-center mx-auto mb-3">
-            <Heart
-              size={24}
-              className="text-mauve fill-mauve/25"
-              strokeWidth={1.85}
-            />
+          <div className="w-24 h-24 rounded-full bg-white/90 border border-[#eedddb]/80 shadow-sm flex items-center justify-center mx-auto mb-2.5 overflow-hidden animate-hilito-float">
+            <HilitoAvatar config={avatar} size={92} />
           </div>
 
           <h2

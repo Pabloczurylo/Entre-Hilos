@@ -220,9 +220,10 @@ export const MOTIVATIONAL_PHRASES: MotivationalPhrase[] = [
   },
 ];
 
-export function getTimeGreeting(date = new Date()): string {
+export function getTimeGreeting(name = 'Guada', date = new Date()): string {
+  const safeName = name.trim() || 'Guada';
   const hour = date.getHours();
-  if (hour >= 5 && hour < 12) return '¡Buen día, Guada!';
-  if (hour >= 12 && hour < 20) return '¡Buenas tardes, Guada!';
-  return '¡Buenas noches, Guada!';
+  if (hour >= 5 && hour < 12) return `¡Buen día, ${safeName}!`;
+  if (hour >= 12 && hour < 20) return `¡Buenas tardes, ${safeName}!`;
+  return `¡Buenas noches, ${safeName}!`;
 }

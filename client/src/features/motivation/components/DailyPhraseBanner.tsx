@@ -1,13 +1,18 @@
 import { useState } from 'react';
-import { Heart, RefreshCw, Sparkles } from 'lucide-react';
-import { CATEGORY_META } from '../data/phrases';
+import { Link } from 'react-router-dom';
+import { RefreshCw, Sparkles } from 'lucide-react';
+import { CATEGORY_META, getTimeGreeting } from '../data/phrases';
 import { useMotivation } from '../hooks/useMotivation';
+import { useAvatar } from '../../avatar/hooks/useAvatar';
+import { HilitoAvatar } from '../../avatar/components/HilitoAvatar';
 
 export function DailyPhraseBanner() {
-  const { phrase, greeting, nextPhrase } = useMotivation();
+  const { phrase, nextPhrase } = useMotivation();
+  const { avatar, profile } = useAvatar();
   const [isSpinning, setIsSpinning] = useState(false);
 
   const category = CATEGORY_META[phrase.category];
+  const greeting = getTimeGreeting(profile.displayName);
 
   const handleNextPhrase = () => {
     setIsSpinning(true);
@@ -32,13 +37,14 @@ export function DailyPhraseBanner() {
 
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
-          <div className="w-11 h-11 rounded-2xl bg-peony/70 border border-[#eedddb]/70 flex items-center justify-center flex-shrink-0 shadow-xs">
-            <Heart
-              size={19}
-              className="text-on-primary-container fill-mauve/35"
-              strokeWidth={1.85}
-            />
-          </div>
+          <Link
+            to="/mi-hilito"
+            className="w-14 h-14 rounded-2xl bg-white/90 border border-[#eedddb]/80 flex items-center justify-center flex-shrink-0 shadow-xs overflow-hidden hover:scale-105 hover:border-mauve transition-all"
+            title="Personalizar a Hilito"
+            aria-label="Personalizar a Hilito"
+          >
+            <HilitoAvatar config={avatar} size={54} />
+          </Link>
 
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-1">

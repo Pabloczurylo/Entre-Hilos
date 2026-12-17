@@ -10,6 +10,7 @@ import { PriceListPage } from './features/price-list/PriceListPage';
 import { FinancesPage } from './features/finances/FinancesPage';
 import { FastSalePage } from './features/fast-sale/FastSalePage';
 import { CounterPage } from './features/counter/CounterPage';
+import { AvatarStudioPage } from './features/avatar/AvatarStudioPage';
 import { NotFoundPage } from './shared/components/NotFoundPage';
 
 const queryClient = new QueryClient({
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: 'finanzas',        element: <FinancesPage /> },
       { path: 'venta-rapida',    element: <FastSalePage /> },
       { path: 'contador',        element: <CounterPage /> },
+      { path: 'mi-hilito',       element: <AvatarStudioPage /> },
       { path: '*',              element: <NotFoundPage /> },
     ],
   },

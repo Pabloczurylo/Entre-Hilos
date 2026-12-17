@@ -10,10 +10,13 @@ import {
   PanelLeftClose,
   X,
   Heart,
+  Sparkles,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import logoImg from '../../assets/logo.jpg';
 import { useMotivation } from '../../features/motivation/hooks/useMotivation';
+import { useAvatar } from '../../features/avatar/hooks/useAvatar';
+import { HilitoAvatar } from '../../features/avatar/components/HilitoAvatar';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true },
@@ -35,6 +38,7 @@ interface SidebarProps {
 export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }: SidebarProps) {
   const location = useLocation();
   const { openModal } = useMotivation();
+  const { avatar, profile } = useAvatar();
 
   return (
     <>
@@ -119,34 +123,66 @@ export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }
               </NavLink>
             ))}
           </nav>
+
+          {/* Personal space section */}
+          <div className="px-6 mt-6 mb-2">
+            <span className="text-xs font-semibold text-text-muted uppercase tracking-widest">
+              Mi Espacio
+            </span>
+          </div>
+          <nav className="px-4 flex flex-col gap-1" aria-label="Mi Espacio">
+            <NavLink
+              to="/mi-hilito"
+              onClick={onClose}
+              className={({ isActive }) =>
+                cn('nav-item', isActive && 'active')
+              }
+              aria-current={location.pathname === '/mi-hilito' ? 'page' : undefined}
+            >
+              <Sparkles size={18} strokeWidth={1.75} />
+              <span>Mi Hilito</span>
+            </NavLink>
+          </nav>
         </div>
 
         {/* Profile footer */}
         <div className="px-4">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              openModal();
-            }}
-            className="w-full p-3 bg-surface-container-low hover:bg-peony/35 rounded-xl flex items-center justify-between gap-3 transition-colors group text-left"
-            title="Ver mensajito del día"
-            aria-label="Ver mensajito del día para Guada"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-mauve/30 flex items-center justify-center text-sm font-bold text-evergreen flex-shrink-0">
-                G
+          <div className="p-2.5 bg-surface-container-low rounded-2xl border border-[#eedddb]/60 flex items-center justify-between gap-2">
+            <Link
+              to="/mi-hilito"
+              onClick={onClose}
+              className="flex items-center gap-2.5 min-w-0 flex-1 rounded-xl p-1 -m-1 hover:bg-peony/30 transition-colors group"
+              title="Personalizar a Hilito"
+            >
+              <div className="relative flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white border border-[#eedddb] overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <HilitoAvatar config={avatar} size={40} />
+                </div>
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-sage border-2 border-surface-container-low" />
               </div>
               <div className="flex flex-col leading-tight overflow-hidden">
-                <span className="text-sm font-semibold text-evergreen truncate">Guada</span>
-                <span className="text-[11px] text-text-muted truncate">Ver mensajito</span>
+                <span className="text-sm font-bold text-evergreen truncate">
+                  {profile.displayName || 'Guada'}
+                </span>
+                <span className="text-[11px] text-text-muted truncate">
+                  {profile.status || 'Personalizar Hilito'}
+                </span>
               </div>
-            </div>
-            <Heart
-              size={15}
-              className="text-mauve/80 group-hover:text-mauve group-hover:fill-mauve/30 group-hover:scale-110 transition-all flex-shrink-0"
-            />
-          </button>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                openModal();
+              }}
+              className="w-8 h-8 rounded-xl bg-white/80 hover:bg-peony/55 border border-[#eedddb]/70 flex items-center justify-center text-mauve transition-all flex-shrink-0 active:scale-95"
+              title="Ver mensajito del día"
+              aria-label="Ver mensajito del día"
+            >
+              <Heart size={14} className="fill-mauve/25" />
+            </button>
+          </div>
         </div>
       </aside>
     </>

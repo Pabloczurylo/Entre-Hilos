@@ -269,4 +269,31 @@
     from { opacity: 0; transform: translateY(4px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+
+  /* Hilito playful animations */
+  .animate-hilito-float {
+    animation: hilitoFloat 3.6s ease-in-out infinite;
+  }
+  @keyframes hilitoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .animate-hilito-boing {
+    animation: hilitoBoing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes hilitoBoing {
+    0%   { transform: scale(1, 1); }
+    30%  { transform: scale(1.09, 0.91) translateY(4px); }
+    65%  { transform: scale(0.96, 1.06) translateY(-8px); }
+    100% { transform: scale(1, 1) translateY(0); }
+  }
+
+  .animate-speech-pop {
+    animation: speechPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  @keyframes speechPop {
+    from { opacity: 0; transform: translateY(6px) scale(0.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }

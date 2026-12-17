@@ -5,6 +5,7 @@ import orderRoutes from './order.routes';
 import fastSaleRoutes from './fastSale.routes';
 import financeRoutes from './finance.routes';
 import priceListRoutes from './priceList.routes';
+import avatarRoutes from './avatar.routes';
 
 const router = Router();
 
@@ -14,6 +15,7 @@ router.use('/orders', orderRoutes);
 router.use('/fast-sales', fastSaleRoutes);
 router.use('/finances', financeRoutes);
 router.use('/price-list', priceListRoutes);
+router.use('/avatar', avatarRoutes);
 
 // Health check endpoint
 router.get('/health', (_req, res) => {
