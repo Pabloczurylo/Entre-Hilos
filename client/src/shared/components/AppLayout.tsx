@@ -4,6 +4,7 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { cn } from '../../lib/utils';
 import { AvatarProvider } from '../../features/avatar/context/AvatarContext';
+import { HilitoFloatingWidget } from '../../features/avatar/components/HilitoFloatingWidget';
 import { MotivationProvider } from '../../features/motivation/context/MotivationContext';
 import { WelcomePhraseModal } from '../../features/motivation/components/WelcomePhraseModal';
 
@@ -53,13 +54,14 @@ export function AppLayout() {
               onToggleDesktop={toggleDesktopSidebar}
             />
 
-            <main className="flex-1 pt-16 px-4 lg:px-8 pb-10">
+            <main className="flex-1 pt-16 px-4 lg:px-8 pb-24 sm:pb-16">
               <div className="max-w-screen-xl mx-auto">
                 <Outlet />
               </div>
             </main>
           </div>
 
+          <HilitoFloatingWidget />
           <WelcomePhraseModal />
         </div>
       </MotivationProvider>
