@@ -9,9 +9,11 @@ import {
   Tag,
   PanelLeftClose,
   X,
+  Heart,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import logoImg from '../../assets/logo.jpg';
+import { useMotivation } from '../../features/motivation/hooks/useMotivation';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true },
@@ -32,6 +34,7 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }: SidebarProps) {
   const location = useLocation();
+  const { openModal } = useMotivation();
 
   return (
     <>
@@ -120,14 +123,30 @@ export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }
 
         {/* Profile footer */}
         <div className="px-4">
-          <div className="p-3 bg-surface-container-low rounded-xl flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-mauve/30 flex items-center justify-center text-sm font-bold text-evergreen flex-shrink-0">
-              G
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              openModal();
+            }}
+            className="w-full p-3 bg-surface-container-low hover:bg-peony/35 rounded-xl flex items-center justify-between gap-3 transition-colors group text-left"
+            title="Ver mensajito del día"
+            aria-label="Ver mensajito del día para Guada"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-full bg-mauve/30 flex items-center justify-center text-sm font-bold text-evergreen flex-shrink-0">
+                G
+              </div>
+              <div className="flex flex-col leading-tight overflow-hidden">
+                <span className="text-sm font-semibold text-evergreen truncate">Guada</span>
+                <span className="text-[11px] text-text-muted truncate">Ver mensajito</span>
+              </div>
             </div>
-            <div className="flex flex-col leading-tight overflow-hidden">
-              <span className="text-sm font-semibold text-evergreen truncate">Guada</span>
-            </div>
-          </div>
+            <Heart
+              size={15}
+              className="text-mauve/80 group-hover:text-mauve group-hover:fill-mauve/30 group-hover:scale-110 transition-all flex-shrink-0"
+            />
+          </button>
         </div>
       </aside>
     </>

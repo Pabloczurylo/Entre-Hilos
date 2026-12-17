@@ -16,6 +16,7 @@ import { financeApi } from '../finances/services/financeApi';
 import { orderApi } from '../orders/services/orderApi';
 import { Order } from '../orders/types';
 import { Transaction } from '../finances/types';
+import { DailyPhraseBanner } from '../motivation/components/DailyPhraseBanner';
 
 // ── Formatting helpers ────────────────────────────────────────────────────
 function formatARS(n: number) {
@@ -101,7 +102,7 @@ export function DashboardPage() {
   return (
     <div className="py-8 page-enter">
       {/* ── Header ── */}
-      <div className="mb-8">
+      <div className="mb-6">
         <p className="text-xs font-semibold text-text-muted uppercase tracking-widest mb-1">
           Taller Artesanal • Resumen General
         </p>
@@ -115,6 +116,9 @@ export function DashboardPage() {
           })}
         </p>
       </div>
+
+      {/* ── Daily motivational phrase ── */}
+      <DailyPhraseBanner />
 
       {/* ── Stats row ── */}
       <section aria-label="Métricas del mes" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
