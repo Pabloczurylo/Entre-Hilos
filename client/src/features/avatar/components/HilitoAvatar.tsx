@@ -423,6 +423,52 @@ export function HilitoAvatar({
               </g>
             </g>
           )}
+
+          {merged.outfit === 'sweater_navidad' && (
+            <g id="layer-outfit-sweater-navidad">
+              {/* Base roja artesanal */}
+              <path
+                d="M 110 306 Q 256 326 402 306 L 406 420 L 106 420 Z"
+                fill="#C95F55"
+                stroke={HILITO_STROKE}
+                strokeWidth="6"
+              />
+              {/* Franja navideña verde pino */}
+              <path
+                d="M 112 340 Q 256 360 400 340 L 400 374 Q 256 394 112 374 Z"
+                fill="#7E9B76"
+              />
+              {/* Guarda zig-zag crema tejida */}
+              <path
+                d="M 128 362 L 144 348 L 160 362 L 176 348 L 192 362 L 208 348 L 224 364 L 240 350 L 256 365 L 272 350 L 288 364 L 304 348 L 320 362 L 336 348 L 352 362 L 368 348 L 384 362"
+                fill="none"
+                stroke="#FAF5ED"
+                strokeWidth="4.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Puntitos dorados de tejido festivo */}
+              <g fill="#F3D68A">
+                <circle cx="176" cy="336" r="3.8" />
+                <circle cx="216" cy="341" r="3.8" />
+                <circle cx="256" cy="343" r="4.2" />
+                <circle cx="296" cy="341" r="3.8" />
+                <circle cx="336" cy="336" r="3.8" />
+                <circle cx="196" cy="384" r="3.6" />
+                <circle cx="236" cy="389" r="3.6" />
+                <circle cx="276" cy="389" r="3.6" />
+                <circle cx="316" cy="384" r="3.6" />
+              </g>
+              {/* Cuello crema esponjoso */}
+              <path
+                d="M 168 299 Q 256 326 344 299 Q 336 323 256 335 Q 176 323 168 299 Z"
+                fill="#FAF5ED"
+                stroke={HILITO_STROKE}
+                strokeWidth="5.2"
+                strokeLinejoin="round"
+              />
+            </g>
+          )}
         </g>
 
         {/* Borde principal del cuerpo */}
@@ -595,6 +641,57 @@ export function HilitoAvatar({
               fill="#F2D1D4"
               stroke={HILITO_STROKE}
               strokeWidth="5.5"
+            />
+          </g>
+        )}
+
+        {merged.outfit === 'capa_navidad' && (
+          <g>
+            {/* Capita navideña roja sobre los hombros */}
+            <path
+              d="M 146 296 Q 256 320 366 296 Q 384 334 362 356 Q 312 374 256 364 Q 200 374 150 356 Q 128 334 146 296 Z"
+              fill="#C95F55"
+              stroke={HILITO_STROKE}
+              strokeWidth="6"
+              strokeLinejoin="round"
+            />
+            {/* Borde esponjoso crema inferior */}
+            <path
+              d="M 148 346 Q 178 364 210 356 Q 236 370 256 358 Q 276 370 302 356 Q 334 364 364 346 Q 370 360 356 368 Q 308 386 256 374 Q 204 386 156 368 Q 142 360 148 346 Z"
+              fill="#FAF5ED"
+              stroke={HILITO_STROKE}
+              strokeWidth="5.2"
+              strokeLinejoin="round"
+            />
+            {/* Cuellito crema */}
+            <path
+              d="M 164 294 Q 256 322 348 294 Q 344 314 256 328 Q 168 314 164 294 Z"
+              fill="#FAF5ED"
+              stroke={HILITO_STROKE}
+              strokeWidth="5.2"
+              strokeLinejoin="round"
+            />
+            {/* Moñito y cascabel dorado */}
+            <path
+              d="M 256 318 L 236 336 M 256 318 L 276 336"
+              stroke="#F3D68A"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="256"
+              cy="322"
+              r="11"
+              fill="#F3D68A"
+              stroke={HILITO_STROKE}
+              strokeWidth="4.8"
+            />
+            <path
+              d="M 251 325 Q 256 329 261 325"
+              fill="none"
+              stroke={HILITO_STROKE}
+              strokeWidth="2.8"
+              strokeLinecap="round"
             />
           </g>
         )}
@@ -973,6 +1070,116 @@ export function HilitoAvatar({
           </g>
         )}
 
+        {merged.headwear === 'gorro_navidad' && (
+          <g>
+            {/* Copa roja de gorro Papá Noel cayendo suave a la derecha */}
+            <path
+              d="M 174 166 C 182 104, 240 72, 298 88 C 334 98, 356 120, 366 146 C 344 148, 330 146, 318 156 Q 248 144 174 166 Z"
+              fill="#C95F55"
+              stroke={HILITO_STROKE}
+              strokeWidth="6.8"
+              strokeLinejoin="round"
+            />
+            {/* Pompón esponjoso colgante */}
+            <circle
+              cx="372"
+              cy="152"
+              r="20"
+              fill="#FAF5ED"
+              stroke={HILITO_STROKE}
+              strokeWidth="6.2"
+            />
+            {/* Borde blanco esponjoso estilo peluche */}
+            <path
+              d="M 164 162 Q 184 146 206 154 Q 230 142 256 150 Q 282 142 306 154 Q 328 146 348 162 Q 354 182 336 188 Q 308 182 282 184 Q 256 178 230 184 Q 204 182 176 188 Q 158 182 164 162 Z"
+              fill="#FAF5ED"
+              stroke={HILITO_STROKE}
+              strokeWidth="6.5"
+              strokeLinejoin="round"
+            />
+          </g>
+        )}
+
+        {merged.headwear === 'cuernos_reno' && (
+          <g>
+            {/* Cuerno izquierdo */}
+            <path
+              d="M 196 152 C 184 128, 166 106, 162 80 M 176 118 C 160 112, 148 104, 142 92 M 172 102 C 184 94, 192 86, 196 76"
+              fill="none"
+              stroke={HILITO_STROKE}
+              strokeWidth="17"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 196 152 C 184 128, 166 106, 162 80 M 176 118 C 160 112, 148 104, 142 92 M 172 102 C 184 94, 192 86, 196 76"
+              fill="none"
+              stroke="#B28B67"
+              strokeWidth="8.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Cuerno derecho */}
+            <path
+              d="M 316 152 C 328 128, 346 106, 350 80 M 336 118 C 352 112, 364 104, 370 92 M 340 102 C 328 94, 320 86, 316 76"
+              fill="none"
+              stroke={HILITO_STROKE}
+              strokeWidth="17"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 316 152 C 328 128, 346 106, 350 80 M 336 118 C 352 112, 364 104, 370 92 M 340 102 C 328 94, 320 86, 316 76"
+              fill="none"
+              stroke="#B28B67"
+              strokeWidth="8.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Vincha roja navideña */}
+            <path
+              d="M 176 168 Q 256 130 336 168"
+              fill="none"
+              stroke={HILITO_STROKE}
+              strokeWidth="16"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 176 168 Q 256 130 336 168"
+              fill="none"
+              stroke="#C95F55"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+            {/* Detalle de muérdago con hojitas y frutitos */}
+            <g transform="translate(292 146)">
+              <ellipse
+                cx="-14"
+                cy="-4"
+                rx="13"
+                ry="7"
+                fill="#7E9B76"
+                stroke={HILITO_STROKE}
+                strokeWidth="4.2"
+                transform="rotate(-24 -14 -4)"
+              />
+              <ellipse
+                cx="14"
+                cy="-2"
+                rx="13"
+                ry="7"
+                fill="#7E9B76"
+                stroke={HILITO_STROKE}
+                strokeWidth="4.2"
+                transform="rotate(24 14 -2)"
+              />
+              <circle cx="-5" cy="4" r="6" fill="#C95F55" stroke={HILITO_STROKE} strokeWidth="3.5" />
+              <circle cx="6" cy="4" r="6" fill="#C95F55" stroke={HILITO_STROKE} strokeWidth="3.5" />
+              <circle cx="0" cy="-4" r="6" fill="#D96B61" stroke={HILITO_STROKE} strokeWidth="3.5" />
+            </g>
+          </g>
+        )}
+
         {merged.headwear === 'mono_cabeza' && (
           <g>
             <path
@@ -1334,6 +1541,142 @@ export function HilitoAvatar({
           </g>
         )}
 
+        {merged.tool === 'regalito' && (
+          <g>
+            {/* Caja de regalo navideña */}
+            <rect
+              x="212"
+              y="314"
+              width="88"
+              height="70"
+              rx="12"
+              fill="#8DA884"
+              stroke={HILITO_STROKE}
+              strokeWidth="5.8"
+            />
+            {/* Tapa del regalito */}
+            <rect
+              x="206"
+              y="306"
+              width="100"
+              height="20"
+              rx="8"
+              fill="#A1BC98"
+              stroke={HILITO_STROKE}
+              strokeWidth="5.5"
+            />
+            {/* Cinta roja vertical y horizontal */}
+            <rect
+              x="248"
+              y="306"
+              width="16"
+              height="78"
+              fill="#C95F55"
+              stroke={HILITO_STROKE}
+              strokeWidth="4.5"
+            />
+            <line
+              x1="214"
+              y1="350"
+              x2="298"
+              y2="350"
+              stroke="#C95F55"
+              strokeWidth="12"
+            />
+            <line
+              x1="214"
+              y1="344"
+              x2="298"
+              y2="344"
+              stroke={HILITO_STROKE}
+              strokeWidth="3.5"
+            />
+            <line
+              x1="214"
+              y1="356"
+              x2="298"
+              y2="356"
+              stroke={HILITO_STROKE}
+              strokeWidth="3.5"
+            />
+            {/* Moñito superior */}
+            <path
+              d="M 256 306 C 240 288, 224 294, 232 306 Z"
+              fill="#C95F55"
+              stroke={HILITO_STROKE}
+              strokeWidth="4.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M 256 306 C 272 288, 288 294, 280 306 Z"
+              fill="#C95F55"
+              stroke={HILITO_STROKE}
+              strokeWidth="4.8"
+              strokeLinejoin="round"
+            />
+            <circle cx="256" cy="306" r="7" fill="#F3D68A" stroke={HILITO_STROKE} strokeWidth="4" />
+            {/* Ambos bracitos abrazando el regalito */}
+            <StubbyArm
+              d="M 152 318 C 176 318, 214 328, 216 342 C 218 354, 188 358, 166 346"
+              fill={wool.fill}
+            />
+            <StubbyArm
+              d="M 360 318 C 336 318, 298 328, 296 342 C 294 354, 324 358, 346 346"
+              fill={wool.fill}
+            />
+          </g>
+        )}
+
+        {merged.tool === 'baston_caramelo' && (
+          <g>
+            {/* Bracito izquierdo relajado */}
+            <StubbyArm
+              d="M 146 316 C 166 316, 192 326, 188 340 C 184 352, 160 350, 146 340"
+              fill={wool.fill}
+            />
+            {/* Bastón de caramelo clásico */}
+            <g transform="rotate(8 334 334)">
+              <path
+                d="M 326 386 L 326 292 C 326 266, 366 266, 366 292"
+                fill="none"
+                stroke={HILITO_STROKE}
+                strokeWidth="26"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 326 386 L 326 292 C 326 266, 366 266, 366 292"
+                fill="none"
+                stroke="#FAF5ED"
+                strokeWidth="15"
+                strokeLinecap="round"
+              />
+              {/* Franjas rojas de caramelo */}
+              <path
+                d="M 326 380 L 326 292 C 326 266, 366 266, 366 292"
+                fill="none"
+                stroke="#C95F55"
+                strokeWidth="14"
+                strokeDasharray="11 13"
+                strokeLinecap="butt"
+              />
+              {/* Moñito verde salvia en el bastón */}
+              <path
+                d="M 326 320 L 308 310 Q 304 320 310 328 Z M 326 320 L 344 310 Q 348 320 342 328 Z"
+                fill="#7E9B76"
+                stroke={HILITO_STROKE}
+                strokeWidth="3.8"
+                strokeLinejoin="round"
+              />
+              <circle cx="326" cy="320" r="5" fill="#F3D68A" stroke={HILITO_STROKE} strokeWidth="3.2" />
+            </g>
+            {/* Bracito derecho sosteniendo el bastón */}
+            <StubbyArm
+              d="M 374 316 C 356 314, 330 326, 332 340 C 334 350, 356 352, 372 342"
+              fill={wool.fill}
+            />
+          </g>
+        )}
+
         {merged.tool === 'ninguna' && (
           <g>
             <StubbyArm
@@ -1470,6 +1813,79 @@ export function HilitoAvatar({
               fill="#DF959E"
             />
             <circle cx="154" cy="100" r="4.5" fill="#9AB594" />
+          </g>
+        )}
+
+        {merged.effect === 'nieve' && (
+          <g>
+            {/* Copito principal izquierdo */}
+            <g transform="translate(118 134)" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round">
+              <circle cx="0" cy="0" r="14" fill="#9BBAD0" opacity="0.22" stroke="none" />
+              <line x1="0" y1="-15" x2="0" y2="15" />
+              <line x1="-13" y1="-7.5" x2="13" y2="7.5" />
+              <line x1="-13" y1="7.5" x2="13" y2="-7.5" />
+              <circle cx="0" cy="0" r="3" fill="#FFFFFF" stroke="none" />
+            </g>
+            {/* Copito principal derecho */}
+            <g transform="translate(390 126)" stroke="#FFFFFF" strokeWidth="4.2" strokeLinecap="round">
+              <circle cx="0" cy="0" r="13" fill="#9BBAD0" opacity="0.22" stroke="none" />
+              <line x1="0" y1="-13" x2="0" y2="13" />
+              <line x1="-11" y1="-6.5" x2="11" y2="6.5" />
+              <line x1="-11" y1="6.5" x2="11" y2="-6.5" />
+              <circle cx="0" cy="0" r="2.8" fill="#FFFFFF" stroke="none" />
+            </g>
+            {/* Copito mediano arriba izquierda */}
+            <g transform="translate(174 88)" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round">
+              <line x1="0" y1="-10" x2="0" y2="10" />
+              <line x1="-8.5" y1="-5" x2="8.5" y2="5" />
+              <line x1="-8.5" y1="5" x2="8.5" y2="-5" />
+            </g>
+            {/* Copitos suaves flotando */}
+            <circle cx="136" cy="184" r="5.5" fill="#FFFFFF" stroke="#9BBAD0" strokeWidth="2" />
+            <circle cx="384" cy="186" r="5" fill="#FFFFFF" stroke="#9BBAD0" strokeWidth="2" />
+            <circle cx="338" cy="84" r="5" fill="#FFFFFF" stroke="#9BBAD0" strokeWidth="2" />
+            <circle cx="102" cy="176" r="3.5" fill="#FFFFFF" opacity="0.9" />
+            <circle cx="408" cy="164" r="4" fill="#FFFFFF" opacity="0.9" />
+            <circle cx="116" cy="364" r="4.5" fill="#FFFFFF" stroke="#9BBAD0" strokeWidth="1.8" />
+            <circle cx="396" cy="366" r="4.5" fill="#FFFFFF" stroke="#9BBAD0" strokeWidth="1.8" />
+          </g>
+        )}
+
+        {merged.effect === 'luces_navidad' && (
+          <g>
+            {/* Cable arqueado de guirnalda navideña bordeando el halo */}
+            <path
+              d="M 84 156 Q 256 -16 428 156"
+              fill="none"
+              stroke={HILITO_STROKE}
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            {/* Foquitos pastel encendidos */}
+            {[
+              { x: 125, y: 120, color: '#D96B61', rot: -32 },
+              { x: 170, y: 92, color: '#F3D68A', rot: -20 },
+              { x: 213, y: 75, color: '#8EA884', rot: -9 },
+              { x: 256, y: 70, color: '#93B7CE', rot: 0 },
+              { x: 299, y: 75, color: '#D96B61', rot: 9 },
+              { x: 342, y: 92, color: '#F3D68A', rot: 20 },
+              { x: 387, y: 120, color: '#8EA884', rot: 32 },
+            ].map((bulb, idx) => (
+              <g key={idx} transform={`translate(${bulb.x} ${bulb.y}) rotate(${bulb.rot})`}>
+                <circle cx="0" cy="14" r="14" fill={bulb.color} opacity="0.28" />
+                <rect x="-4" y="0" width="8" height="6" rx="2" fill={HILITO_STROKE} />
+                <ellipse
+                  cx="0"
+                  cy="14"
+                  rx="7"
+                  ry="10"
+                  fill={bulb.color}
+                  stroke={HILITO_STROKE}
+                  strokeWidth="3.5"
+                />
+                <ellipse cx="-2" cy="11" rx="2" ry="3.5" fill="#FFFFFF" opacity="0.7" />
+              </g>
+            ))}
           </g>
         )}
       </g>

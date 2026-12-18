@@ -402,25 +402,29 @@ export function AvatarStudioPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {OFFICIAL_PRESETS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => handleApplyPreset(preset.avatar, preset.name)}
-                  className="group flex items-center gap-2.5 p-2.5 rounded-2xl bg-surface-container-low/75 hover:bg-peony/30 border border-[#eedddb]/70 hover:border-mauve/60 transition-all text-left active:scale-[0.98]"
-                >
-                  <div className="w-12 h-12 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
-                    <HilitoAvatar config={preset.avatar} size={48} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-evergreen truncate">{preset.name}</p>
-                    <p className="text-[11px] text-text-muted line-clamp-2 leading-snug mt-0.5">
-                      {preset.description}
-                    </p>
-                  </div>
-                </button>
-              ))}
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              {OFFICIAL_PRESETS.map((preset) => {
+                const isChristmas = preset.id === 'navidad' || preset.id === 'reno_navidad';
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => handleApplyPreset(preset.avatar, preset.name)}
+                    className={cn(
+                      'group relative flex flex-col items-center gap-1.5 p-2.5 rounded-2xl border transition-all text-center active:scale-[0.98]',
+                      isChristmas
+                        ? 'bg-[#f4f8f3] hover:bg-[#eaf2e8] border-[#c8dec9] hover:border-[#7e9b76]'
+                        : 'bg-surface-container-low/75 hover:bg-peony/30 border-[#eedddb]/70 hover:border-mauve/60'
+                    )}
+                    title={preset.description}
+                  >
+                    <div className="w-14 h-14 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <HilitoAvatar config={preset.avatar} size={56} />
+                    </div>
+                    <p className="text-xs font-bold text-evergreen leading-tight">{preset.name}</p>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -650,7 +654,7 @@ export function AvatarStudioPage() {
                     <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-3">
                       Ropa y Accesorios de Taller
                     </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {OUTFIT_OPTIONS.map((opt) => (
                         <OptionPreviewCard
                           key={opt.id}
@@ -689,7 +693,7 @@ export function AvatarStudioPage() {
                     <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-3">
                       Efectos y Vibra Especial
                     </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {EFFECT_OPTIONS.map((opt) => (
                         <OptionPreviewCard
                           key={opt.id}

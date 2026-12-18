@@ -160,6 +160,7 @@ export const BG_PALETTES: Record<
   celeste: { label: 'Cielo Pastel', fill: '#DCE8F0', ring: '#C2D6E4' },
   lavanda: { label: 'Lavanda', fill: '#E9E1F4', ring: '#D5C7E8' },
   durazno: { label: 'Durazno', fill: '#F7E1D3', ring: '#E9C9B6' },
+  pino_navidad: { label: 'Pino Navideño 🎄', fill: '#C8DEC9', ring: '#A9C6AB' },
   ninguno: { label: 'Transparente', fill: 'transparent', ring: '#E5DDD5' },
 };
 
@@ -188,6 +189,8 @@ export const GLASSES_OPTIONS: Array<{ id: GlassesId; label: string }> = [
 
 export const HEADWEAR_OPTIONS: Array<{ id: HeadwearId; label: string }> = [
   { id: 'brote', label: 'Brote crochet' },
+  { id: 'gorro_navidad', label: 'Gorro Navidad 🎅' },
+  { id: 'cuernos_reno', label: 'Vincha reno 🦌' },
   { id: 'gorro_invierno', label: 'Gorro invierno' },
   { id: 'gorro_fiesta', label: 'Gorro fiesta' },
   { id: 'mono_cabeza', label: 'Moñito lana' },
@@ -199,6 +202,8 @@ export const HEADWEAR_OPTIONS: Array<{ id: HeadwearId; label: string }> = [
 
 export const OUTFIT_OPTIONS: Array<{ id: OutfitId; label: string }> = [
   { id: 'ninguna', label: 'Al natural' },
+  { id: 'sweater_navidad', label: 'Sweater Navidad 🎄' },
+  { id: 'capa_navidad', label: 'Capita navideña ❄️' },
   { id: 'delantal', label: 'Delantal artesana' },
   { id: 'bufanda', label: 'Bufanda tejida' },
   { id: 'cinta_metrica', label: 'Cinta métrica' },
@@ -208,6 +213,8 @@ export const OUTFIT_OPTIONS: Array<{ id: OutfitId; label: string }> = [
 
 export const TOOL_OPTIONS: Array<{ id: ToolId; label: string }> = [
   { id: 'aguja_ovillo', label: 'Aguja + ovillo' },
+  { id: 'regalito', label: 'Regalito 🎁' },
+  { id: 'baston_caramelo', label: 'Bastón dulce 🍬' },
   { id: 'tejiendo', label: 'Tejiendo' },
   { id: 'cartel_pedido', label: 'Cartel ¡Listo!' },
   { id: 'lupa', label: 'Lupa curiosa' },
@@ -218,6 +225,8 @@ export const TOOL_OPTIONS: Array<{ id: ToolId; label: string }> = [
 
 export const EFFECT_OPTIONS: Array<{ id: EffectId; label: string }> = [
   { id: 'ninguno', label: 'Limpio' },
+  { id: 'nieve', label: 'Copitos nieve ❄️' },
+  { id: 'luces_navidad', label: 'Lucitas Navidad ✨' },
   { id: 'confeti', label: 'Confeti' },
   { id: 'alerta', label: '¡Atención!' },
   { id: 'corazones', label: 'Corazoncitos' },
@@ -317,15 +326,50 @@ export const OFFICIAL_PRESETS: AvatarPreset[] = [
       effect: 'alerta',
     },
   },
+  {
+    id: 'navidad',
+    name: 'Navidad Artesanal 🎄',
+    description: 'Gorrito navideño, sweater tejido, regalito y nieve',
+    avatar: {
+      woolColor: 'crudo',
+      yarnColor: 'mauve',
+      bgColor: 'pino_navidad',
+      ears: 'oveja',
+      expression: 'celebrando',
+      glasses: 'ninguno',
+      headwear: 'gorro_navidad',
+      outfit: 'sweater_navidad',
+      tool: 'regalito',
+      effect: 'nieve',
+    },
+  },
+  {
+    id: 'reno_navidad',
+    name: 'Reno Festivo 🦌',
+    description: 'Vincha de reno, capita con cascabel, bastón y lucitas',
+    avatar: {
+      woolColor: 'crudo',
+      yarnColor: 'salvia',
+      bgColor: 'peony',
+      ears: 'oveja',
+      expression: 'feliz',
+      glasses: 'ninguno',
+      headwear: 'cuernos_reno',
+      outfit: 'capa_navidad',
+      tool: 'baston_caramelo',
+      effect: 'luces_navidad',
+    },
+  },
 ];
 
 export const STATUS_SUGGESTIONS = [
   'Tejiendo',
+  'En modo Navidad 🎄',
+  'Tejiendo regalitos 🎁',
   'Armando pedidos',
   'En modo feria',
   'Tomando un cafecito',
   'Inspirada ✨',
-  'Calculando puntadas',
   'Descansando',
 ];
 
@@ -348,7 +392,7 @@ export function generateRandomAvatar(): AvatarConfig {
   return {
     woolColor: pickRandom(Object.keys(WOOL_PALETTES) as WoolColorId[]),
     yarnColor: pickRandom(Object.keys(YARN_PALETTES) as YarnColorId[]),
-    bgColor: pickRandom(['peony', 'mist', 'menta', 'celeste', 'lavanda', 'durazno'] as BgColorId[]),
+    bgColor: pickRandom(['peony', 'mist', 'menta', 'celeste', 'lavanda', 'durazno', 'pino_navidad'] as BgColorId[]),
     ears: pickRandom(EAR_OPTIONS).id,
     expression: pickRandom(EXPRESSION_OPTIONS).id,
     glasses: pickRandom(GLASSES_OPTIONS).id,
