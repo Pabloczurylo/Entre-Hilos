@@ -11,6 +11,7 @@ import {
   X,
   Heart,
   Sparkles,
+  Gamepad2,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import logoImg from '../../assets/logo.jpg';
@@ -131,17 +132,43 @@ export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }
             </span>
           </div>
           <nav className="px-4 flex flex-col gap-1" aria-label="Mi Espacio">
-            <NavLink
+            <Link
               to="/mi-hilito"
               onClick={onClose}
-              className={({ isActive }) =>
-                cn('nav-item', isActive && 'active')
+              className={cn(
+                'nav-item',
+                location.pathname === '/mi-hilito' &&
+                  !location.search.includes('modo=jueguitos') &&
+                  'active'
+              )}
+              aria-current={
+                location.pathname === '/mi-hilito' && !location.search.includes('modo=jueguitos')
+                  ? 'page'
+                  : undefined
               }
-              aria-current={location.pathname === '/mi-hilito' ? 'page' : undefined}
             >
               <Sparkles size={18} strokeWidth={1.75} />
               <span>Mi Hilito</span>
-            </NavLink>
+            </Link>
+
+            <Link
+              to="/mi-hilito?modo=jueguitos"
+              onClick={onClose}
+              className={cn(
+                'nav-item',
+                location.pathname === '/mi-hilito' &&
+                  location.search.includes('modo=jueguitos') &&
+                  'active'
+              )}
+              aria-current={
+                location.pathname === '/mi-hilito' && location.search.includes('modo=jueguitos')
+                  ? 'page'
+                  : undefined
+              }
+            >
+              <Gamepad2 size={18} strokeWidth={1.75} />
+              <span>Jueguitos</span>
+            </Link>
           </nav>
         </div>
 

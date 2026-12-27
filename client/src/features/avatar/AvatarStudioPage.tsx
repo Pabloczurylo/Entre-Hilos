@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Check,
   Cloud,
@@ -40,7 +41,8 @@ import { useAvatar } from './hooks/useAvatar';
 import { AvatarConfig, BgColorId, WoolColorId, YarnColorId } from './types';
 import { downloadAvatarPng, downloadAvatarSvg } from './utils/exportAvatar';
 
-type CustomizerTab = 'lana' | 'carita' | 'ropa' | 'manos' | 'perfil' | 'jueguitos';
+type StudioMode = 'vestidor' | 'jueguitos';
+type CustomizerTab = 'lana' | 'carita' | 'ropa' | 'manos' | 'perfil';
 
 const TABS: Array<{ id: CustomizerTab; label: string; icon: React.ElementType }> = [
   { id: 'lana', label: 'Lana y Fondo', icon: Palette },
@@ -48,7 +50,6 @@ const TABS: Array<{ id: CustomizerTab; label: string; icon: React.ElementType }>
   { id: 'ropa', label: 'Cabeza y Ropa', icon: Shirt },
   { id: 'manos', label: 'Manos y Vibra', icon: Wand2 },
   { id: 'perfil', label: 'Perfil y Armario', icon: User },
-  { id: 'jueguitos', label: 'Jueguitos', icon: Gamepad2 },
 ];
 
 function OptionPreviewCard({
@@ -109,6 +110,15 @@ export function AvatarStudioPage() {
   } = useAvatar();
 
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const studioMode: StudioMode = searchParams.get('modo') === 'jueguitos' ? 'jueguitos' : 'vestidor';
+  const setStudioMode = (mode: StudioMode) => {
+    if (mode === 'jueguitos') {
+      setSearchParams({ modo: 'jueguitos' }, { replace: true });
+    } else {
+      setSearchParams({}, { replace: true });
+    }
+  };
   const [activeTab, setActiveTab] = useState<CustomizerTab>('lana');
   const [boingKey, setBoingKey] = useState(0);
   const [speechText, setSpeechText] = useState<string | null>(null);
@@ -394,69 +404,119 @@ export function AvatarStudioPage() {
           </div>
         </section>
 
-        {/* ── Right Column: Presets + Wardrobe Tabs ── */}
+        {/* ── Right Column: Mode Switcher + Vestidor / Jueguitos ── */}
         <section className="lg:col-span-7 flex flex-col gap-5">
-          {/* Quick Presets (6 official looks from the guide) */}
-          <div className="card-craft p-5">
-            <div className="flex items-center justify-between mb-3.5">
-              <div>
-                <h2 className="text-sm font-bold text-evergreen">Looks Listos de Hilito</h2>
-                <p className="text-xs text-text-muted">Probá los estados de la guía con un clic y después personalizalos</p>
-              </div>
-            </div>
+          {/* Prominent 2-Mode Switcher (always visible, no horizontal scroll) */}
+          <div className="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-white border border-[#eedddb]/80 shadow-card">
+            <button
+              type="button"
+              onClick={() => setStudioMode('vestidor')}
+              className={cn(
+                'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200',
+                studioMode === 'vestidor'
+                  ? 'bg-peony text-evergreen shadow-xs'
+                  : 'text-text-muted hover:text-evergreen hover:bg-surface-container-low'
+              )}
+            >
+              <Palette size={16} />
+              <span>Vestidor</span>
+            </button>
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
-              {OFFICIAL_PRESETS.map((preset) => {
-                const isChristmas = preset.id === 'navidad' || preset.id === 'reno_navidad';
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => handleApplyPreset(preset.avatar, preset.name)}
-                    className={cn(
-                      'group relative flex flex-col items-center gap-1.5 p-2.5 rounded-2xl border transition-all text-center active:scale-[0.98]',
-                      isChristmas
-                        ? 'bg-[#f4f8f3] hover:bg-[#eaf2e8] border-[#c8dec9] hover:border-[#7e9b76]'
-                        : 'bg-surface-container-low/75 hover:bg-peony/30 border-[#eedddb]/70 hover:border-mauve/60'
-                    )}
-                    title={preset.description}
-                  >
-                    <div className="w-14 h-14 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
-                      <HilitoAvatar config={preset.avatar} size={56} />
-                    </div>
-                    <p className="text-xs font-bold text-evergreen leading-tight">{preset.name}</p>
-                  </button>
-                );
-              })}
-            </div>
+            <button
+              type="button"
+              onClick={() => setStudioMode('jueguitos')}
+              className={cn(
+                'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200',
+                studioMode === 'jueguitos'
+                  ? 'bg-peony text-evergreen shadow-xs'
+                  : 'text-text-muted hover:text-evergreen hover:bg-surface-container-low'
+              )}
+            >
+              <Gamepad2 size={16} />
+              <span>Jueguitos</span>
+              <span
+                className={cn(
+                  'px-2 py-0.5 rounded-full text-[10px] font-extrabold',
+                  studioMode === 'jueguitos'
+                    ? 'bg-white/90 text-evergreen'
+                    : 'bg-secondary-container/80 text-evergreen'
+                )}
+              >
+                4
+              </span>
+            </button>
           </div>
 
-          {/* Main Customizer Card with Category Tabs */}
-          <div className="card-craft overflow-hidden">
-            {/* Tab Navigation */}
-            <div className="px-4 pt-4 pb-3 border-b border-[#eedddb]/60 bg-surface/60">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                {TABS.map(({ id, label, icon: Icon }) => {
-                  const isActive = activeTab === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setActiveTab(id)}
-                      className={cn(
-                        'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200',
-                        isActive
-                          ? 'bg-peony text-evergreen shadow-xs'
-                          : 'text-text-muted hover:text-evergreen hover:bg-surface-container'
-                      )}
-                    >
-                      <Icon size={14} />
-                      <span>{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+          {studioMode === 'jueguitos' ? (
+            <div className="card-craft p-5 sm:p-6">
+              <HilitoGamesHub
+                displayName={profile.displayName || 'Guada'}
+                onHilitoReact={(msg) => triggerHilitoReaction(msg)}
+              />
             </div>
+          ) : (
+            <>
+              {/* Quick Presets (official looks from the guide) */}
+              <div className="card-craft p-5">
+                <div className="flex items-center justify-between mb-3.5">
+                  <div>
+                    <h2 className="text-sm font-bold text-evergreen">Looks Listos de Hilito</h2>
+                    <p className="text-xs text-text-muted">Probá los estados de la guía con un clic y después personalizalos</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+                  {OFFICIAL_PRESETS.map((preset) => {
+                    const isChristmas = preset.id === 'navidad' || preset.id === 'reno_navidad';
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => handleApplyPreset(preset.avatar, preset.name)}
+                        className={cn(
+                          'group relative flex flex-col items-center gap-1.5 p-2.5 rounded-2xl border transition-all text-center active:scale-[0.98]',
+                          isChristmas
+                            ? 'bg-[#f4f8f3] hover:bg-[#eaf2e8] border-[#c8dec9] hover:border-[#7e9b76]'
+                            : 'bg-surface-container-low/75 hover:bg-peony/30 border-[#eedddb]/70 hover:border-mauve/60'
+                        )}
+                        title={preset.description}
+                      >
+                        <div className="w-14 h-14 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+                          <HilitoAvatar config={preset.avatar} size={56} />
+                        </div>
+                        <p className="text-xs font-bold text-evergreen leading-tight">{preset.name}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Main Customizer Card with Category Tabs */}
+              <div className="card-craft overflow-hidden">
+                {/* Tab Navigation (wrapped, zero horizontal scroll) */}
+                <div className="px-4 pt-4 pb-3 border-b border-[#eedddb]/60 bg-surface/60">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {TABS.map(({ id, label, icon: Icon }) => {
+                      const isActive = activeTab === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => setActiveTab(id)}
+                          className={cn(
+                            'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200',
+                            isActive
+                              ? 'bg-peony text-evergreen shadow-xs'
+                              : 'text-text-muted hover:text-evergreen hover:bg-surface-container'
+                          )}
+                        >
+                          <Icon size={14} />
+                          <span>{label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
             {/* Tab Body */}
             <div className="p-5 sm:p-6 flex flex-col gap-6">
@@ -850,16 +910,10 @@ export function AvatarStudioPage() {
                   </div>
                 </>
               )}
-
-              {/* TAB 6: JUEGUITOS CON HILITO */}
-              {activeTab === 'jueguitos' && (
-                <HilitoGamesHub
-                  displayName={profile.displayName || 'Guada'}
-                  onHilitoReact={(msg) => triggerHilitoReaction(msg)}
-                />
-              )}
-            </div>
-          </div>
+                </div>
+              </div>
+            </>
+          )}
         </section>
       </div>
     </div>
