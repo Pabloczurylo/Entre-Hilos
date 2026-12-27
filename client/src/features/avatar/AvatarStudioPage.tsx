@@ -4,6 +4,7 @@ import {
   Cloud,
   CloudOff,
   Download,
+  Gamepad2,
   Heart,
   Image as ImageIcon,
   Palette,
@@ -19,6 +20,7 @@ import {
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { HilitoAvatar } from './components/HilitoAvatar';
+import { HilitoGamesHub } from './games/HilitoGamesHub';
 import {
   BG_PALETTES,
   EAR_OPTIONS,
@@ -38,7 +40,7 @@ import { useAvatar } from './hooks/useAvatar';
 import { AvatarConfig, BgColorId, WoolColorId, YarnColorId } from './types';
 import { downloadAvatarPng, downloadAvatarSvg } from './utils/exportAvatar';
 
-type CustomizerTab = 'lana' | 'carita' | 'ropa' | 'manos' | 'perfil';
+type CustomizerTab = 'lana' | 'carita' | 'ropa' | 'manos' | 'perfil' | 'jueguitos';
 
 const TABS: Array<{ id: CustomizerTab; label: string; icon: React.ElementType }> = [
   { id: 'lana', label: 'Lana y Fondo', icon: Palette },
@@ -46,6 +48,7 @@ const TABS: Array<{ id: CustomizerTab; label: string; icon: React.ElementType }>
   { id: 'ropa', label: 'Cabeza y Ropa', icon: Shirt },
   { id: 'manos', label: 'Manos y Vibra', icon: Wand2 },
   { id: 'perfil', label: 'Perfil y Armario', icon: User },
+  { id: 'jueguitos', label: 'Jueguitos', icon: Gamepad2 },
 ];
 
 function OptionPreviewCard({
@@ -846,6 +849,14 @@ export function AvatarStudioPage() {
                     )}
                   </div>
                 </>
+              )}
+
+              {/* TAB 6: JUEGUITOS CON HILITO */}
+              {activeTab === 'jueguitos' && (
+                <HilitoGamesHub
+                  displayName={profile.displayName || 'Guada'}
+                  onHilitoReact={(msg) => triggerHilitoReaction(msg)}
+                />
               )}
             </div>
           </div>
