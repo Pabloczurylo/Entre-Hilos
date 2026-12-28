@@ -12,11 +12,13 @@ import {
   Heart,
   Sparkles,
   Gamepad2,
+  LogOut,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import logoImg from '../../assets/logo.jpg';
 import { useMotivation } from '../../features/motivation/hooks/useMotivation';
 import { useAvatar } from '../../features/avatar/hooks/useAvatar';
+import { useAuth } from '../../features/auth/hooks/useAuth';
 import { HilitoAvatar } from '../../features/avatar/components/HilitoAvatar';
 
 const NAV_ITEMS = [
@@ -40,6 +42,7 @@ export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }
   const location = useLocation();
   const { openModal } = useMotivation();
   const { avatar, profile } = useAvatar();
+  const { logout } = useAuth();
 
   return (
     <>
@@ -197,18 +200,32 @@ export function Sidebar({ isOpen, onClose, isDesktopCollapsed, onToggleDesktop }
               </div>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                openModal();
-              }}
-              className="w-8 h-8 rounded-xl bg-white/80 hover:bg-peony/55 border border-[#eedddb]/70 flex items-center justify-center text-mauve transition-all flex-shrink-0 active:scale-95"
-              title="Ver mensajito del día"
-              aria-label="Ver mensajito del día"
-            >
-              <Heart size={14} className="fill-mauve/25" />
-            </button>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openModal();
+                }}
+                className="w-8 h-8 rounded-xl bg-white/80 hover:bg-peony/55 border border-[#eedddb]/70 flex items-center justify-center text-mauve transition-all active:scale-95"
+                title="Ver mensajito del día"
+                aria-label="Ver mensajito del día"
+              >
+                <Heart size={14} className="fill-mauve/25" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  logout();
+                }}
+                className="w-8 h-8 rounded-xl bg-white/80 hover:bg-[#ffdad6] border border-[#eedddb]/70 flex items-center justify-center text-text-muted hover:text-[#93000a] transition-all active:scale-95"
+                title="Cerrar sesión"
+                aria-label="Cerrar sesión"
+              >
+                <LogOut size={13} />
+              </button>
+            </div>
           </div>
         </div>
       </aside>
